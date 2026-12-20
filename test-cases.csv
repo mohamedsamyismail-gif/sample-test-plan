@@ -1,0 +1,21 @@
+ID,Area,Title,Priority,Preconditions,Steps,Expected result
+TC-001,Login,Log in with a valid user,High,On the login page,"1. Enter username standard_user 2. Enter the demo password 3. Click Login",Products page opens and the product list is shown
+TC-002,Login,Log in with a wrong password,High,On the login page,"1. Enter username standard_user 2. Enter a wrong password 3. Click Login",Error says username and password do not match any user; user stays on the login page
+TC-003,Login,Log in with a locked out user,High,On the login page,"1. Enter username locked_out_user 2. Enter the demo password 3. Click Login",Error says the user has been locked out; no access to products
+TC-004,Login,Log in with empty username,Medium,On the login page,"1. Leave username empty 2. Enter any password 3. Click Login",Error says username is required
+TC-005,Login,Log in with empty password,Medium,On the login page,"1. Enter standard_user 2. Leave password empty 3. Click Login",Error says password is required
+TC-006,Login,Open products page without logging in,High,Not logged in,"1. Open the inventory page URL directly",User is sent back to the login page with an access error
+TC-007,Logout,Log out from the menu,Medium,Logged in as standard_user,"1. Open the menu 2. Click Logout",Login page is shown
+TC-008,Logout,Back button after logout,Medium,Just logged out,"1. Click the browser Back button",Products page is not shown; user stays on login
+TC-009,Products,Sort by price low to high,Medium,Logged in as standard_user,"1. Choose Price (low to high) in the sort menu",Prices are shown in ascending order
+TC-010,Products,Sort by name Z to A,Low,Logged in as standard_user,"1. Choose Name (Z to A) in the sort menu",Product names are shown in reverse alphabetical order
+TC-011,Cart,Add one product to the cart,High,Logged in as standard_user,"1. Click Add to cart on one product",Button changes to Remove and the cart badge shows 1
+TC-012,Cart,Add several products,Medium,Logged in as standard_user,"1. Add three different products",Cart badge shows 3 and all three are listed in the cart
+TC-013,Cart,Remove a product from the cart page,Medium,Two products in the cart,"1. Open the cart 2. Click Remove on one product",Product disappears and the badge count goes down by one
+TC-014,Cart,Cart keeps items after navigating,Medium,One product in the cart,"1. Open a product detail page 2. Go back to the list",Cart badge still shows 1
+TC-015,Checkout,Checkout with empty cart details,High,One product in the cart,"1. Open the cart 2. Click Checkout 3. Leave all fields empty 4. Click Continue",Error says first name is required
+TC-016,Checkout,Checkout with missing postal code,Medium,One product in the cart,"1. Click Checkout 2. Enter first and last name 3. Leave postal code empty 4. Click Continue",Error says postal code is required
+TC-017,Checkout,Complete an order,High,One product in the cart,"1. Click Checkout 2. Enter valid name and postal code 3. Click Continue 4. Click Finish",Confirmation page thanks the user for the order
+TC-018,Checkout,Order overview total is correct,High,Two products in the cart,"1. Go through checkout to the overview page 2. Add up the item prices and tax by hand",Item total plus tax equals the total shown
+TC-019,Checkout,Cancel from the overview page,Low,On the order overview page,"1. Click Cancel",User returns to the products page and the cart is unchanged
+TC-020,Checkout,Cart is empty after a completed order,Medium,Just completed an order,"1. Click Back Home 2. Look at the cart badge",Cart badge is gone and the cart is empty
